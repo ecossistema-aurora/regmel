@@ -20,6 +20,8 @@ RUN rm -rf /var/www/html && apt-get update && apt-get install -y \
     libpq-dev \
     libssl-dev \
     pkg-config \
+    && pecl install redis \
+    && docker-php-ext-enable redis \
     && docker-php-ext-install pdo_pgsql zip mbstring exif \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install gd \
