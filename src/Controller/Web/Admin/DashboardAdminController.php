@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Web\Admin;
 
+use App\DocumentService\NotificationDocumentService;
 use App\Enum\OrganizationTypeEnum;
 use App\Enum\UserRolesEnum;
 use App\Service\Interface\AgentServiceInterface;
@@ -25,6 +26,7 @@ class DashboardAdminController extends AbstractAdminController
         readonly private InitiativeServiceInterface $initiativeService,
         readonly private InscriptionOpportunityServiceInterface $inscriptionService,
         readonly private OrganizationServiceInterface $organizationService,
+        readonly private NotificationDocumentService $notificationService,
     ) {
     }
 
@@ -59,7 +61,12 @@ class DashboardAdminController extends AbstractAdminController
         }
 
         $recentRegistrations = $this->inscriptionService->findRecentByUser($user->getId());
-        $createdBy = $this->agentService->getAgentsFromLoggedUser()[0];
+        
+        // Admin e Manager veem todos os registros, outros usuários veem apenas os que criaram
+        $isAdminOrManager = in_array(UserRolesEnum::ROLE_ADMIN->value, $user->getRoles()) 
+            || in_array(UserRolesEnum::ROLE_MANAGER->value, $user->getRoles());
+        
+        $createdBy = $isAdminOrManager ? null : $this->agentService->getAgentsFromLoggedUser()[0];
 
         $totalAgents = $this->agentService->count($user);
         $totalUsers = $this->agentService->count();
@@ -87,10 +94,16 @@ class DashboardAdminController extends AbstractAdminController
             'totalOrganizations' => $totalOrganizations,
         ];
 
+        // Busca notificações do usuário logado
+        $notifications = $this->notificationService->findByTarget($user->getId()->toRfc4122(), 10);
+        $unvisitedCount = $this->notificationService->countUnvisitedByTarget($user->getId()->toRfc4122());
+
         return $this->render('dashboard/index.html.twig', [
             'user' => $user,
             'recentRegistrations' => $recentRegistrations,
             'totals' => $totals,
+            'notifications' => $notifications,
+            'unvisitedNotificationsCount' => $unvisitedCount,
         ]);
     }
 }
