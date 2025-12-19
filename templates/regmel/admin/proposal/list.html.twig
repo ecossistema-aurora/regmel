@@ -77,6 +77,8 @@
                     <table class="js-grid table table-hover table-striped">
                         <thead class="table-dark">
                         <tr>
+                            {# A coluna Nome da Área agora é a primeira #}
+                            <th>Área de Intervenção</th>
                             <th>ID</th>
                             <th>Empresa</th>
                             <th>{{ 'municipality' | trans}}</th>
@@ -91,6 +93,8 @@
                         <tbody>
                         {% for proposal in proposals %}
                             <tr>
+                                {# Dado correspondente ao Nome da Área movido para o início #}
+                                <td>{{ proposal.name|default('N/A') }}</td>
                                 <td>{{ proposal.id }}</td>
                                 <td>{{ proposal.company }}</td>
                                 <td>{{ proposal.city_name }}</td>
@@ -178,7 +182,7 @@
                             </tr>
                         {% else %}
                             <tr>
-                                <td colspan="7" class="text-center">{{ 'table.no_records_found'|trans }}</td>
+                                <td colspan="10" class="text-center">{{ 'table.no_records_found'|trans }}</td>
                             </tr>
                         {% endfor %}
                         </tbody>

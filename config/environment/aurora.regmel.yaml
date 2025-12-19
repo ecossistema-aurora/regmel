@@ -1,10 +1,10 @@
-name: Minha Casa Melhor
+name: Periferia Viva - Reformas
 author: Secretaria Nacional de Periferias
 
 email:
   address: snp.gab@cidades.gov.br
   logo: /img/regmel/regmel-logo.svg
-  rodape: /img/regmel/minha-casa-melhor-rodape.png
+  rodape: /img/regmel/logos-oficiais.png
   footer: >
     Secretaria Nacional de Periferias - Ministério das Cidades
     <br>
@@ -21,7 +21,7 @@ logo:
     path: /img/regmel/regmel-logo.svg
     width: 100px
   vertical:
-    path: /img/regmel/regmel-logo.svg
+    path: /img/regmel/logos-oficiais.png
     width: 200px
 register:
   any: false
@@ -33,11 +33,11 @@ proposals:
     option_4: 'Se enquadra na excepcionalidade: casos de execução de melhorias destinadas a garantir segurança ou salubridade para preservação de vidas, logo, não há necessidade de que se tenha dado início ao processo de regularização fundiária nem que se caracterize como zona especial de interesse social. Aprovação da proposta condicionada ao ateste do Município ou Distrito Federal de que os potenciais beneficiários são de baixa renda.'
 terms:
   lgpd:
-    title: Termo de Consentimento para Tratamento de Dados Pessoais (LGPD)
+    title: Termos e Consentimento para Tratamento de Dados Pessoais (LGPD)
     text: >
       Em atendimento à <strong>Lei Geral de Proteção de Dados Pessoais – LGPD (Lei no
       13.709/2018)</strong>, declaro estar ciente de que os dados fornecidos durante o processo de
-      cadastro e submissão de propostas na plataforma Minha Casa Melhor serão:<br><br>
+      cadastro e submissão de propostas na plataforma Periferia Viva - Reformas serão:<br><br>
       <ul>
       <li>Coletados, tratados e armazenados pela Secretaria Nacional de Periferias.</li>
       <li>Utilizados exclusivamente para fins de gestão do edital, análise das propostas,</li>
@@ -54,7 +54,7 @@ terms:
       Autorizo, de forma livre, informada e inequívoca, a <strong>Secretaria Nacional de Periferias
       (SNP)</strong>, vinculada ao <strong>Ministério das Cidades</strong>, a utilizar, reproduzir e divulgar, para fins
       institucionais, as imagens, vídeos, áudios e materiais gráficos enviados durante o
-      processo de seleção do programa Minha Casa Melhor.
+      processo de seleção do programa Periferia Viva - Reformas.
       <br><br>
       <strong>Essa autorização é válida para:</strong>
       <ul>
@@ -64,11 +64,10 @@ terms:
       A presente autorização é concedida sem limitação temporal e sem qualquer ônus,
       podendo ser revogada a qualquer tempo mediante solicitação formal.
   privacy_policy:
-    title: Termos de Uso e Política de Privacidade – Plataforma de Seleção Minha Casa Melhor
+    title: Termos de Uso e Política de Privacidade – Plataforma de Seleção Periferia Viva - Reformas
     text: >
       <p><span class="fw-bold">1.1. Finalidade</span><br>
-      A plataforma é destinada à seleção de propostas no âmbito do programa Minha Casa
-      Melhor, coordenado pela Secretaria Nacional de Periferias (SNP). Ao realizar o cadastro,
+      A plataforma é destinada à seleção de propostas no âmbito do programa Periferia Viva - Reformas, coordenado pela Secretaria Nacional de Periferias (SNP). Ao realizar o cadastro,
       o usuário declara ciência e concordância com os termos aqui estabelecidos.
       </p>
       
@@ -104,7 +103,7 @@ terms:
       </p>
       
       <p><span class="fw-bold">1.6. Aceite</span>
-      Li e aceito os Termos de Uso e a Política de Privacidade da plataforma Minha Casa Melhor.
+      Li e aceito os Termos de Uso e a Política de Privacidade da plataforma Periferia Viva - Reformas.
       </p>
 modules:
   organizations: Municípios
@@ -162,7 +161,7 @@ dashboard:
       color: "#8e7cc3"
       action:
         text: search
-        route: admin_regmel_municipality_list
+        route: admin_regmel_municipality_document_list
       total_key: totalCities
     proposals:
       csv: true
@@ -197,7 +196,7 @@ dashboard:
         route: admin_regmel_company_list
       total_key: totalCompanies
     users:
-      acl: ['ROLE_ADMIN', 'ROLE_MANAGER']
+      acl: ['ROLE_ADMIN']
       title: Usuários
       subtitle: Usuários
       icon: person
@@ -278,7 +277,7 @@ homepage:
   sections:
     header:
       enabled: false
-      title: Minha Casa Melhor
+      title: Periferia Viva - Reformas
       subtitle: subtitulo aqui
       action:
         route: regmel_about
@@ -289,7 +288,8 @@ homepage:
       image_width: 70%
     banner:
       enabled: true
-      image: /img/regmel/minha-casa-melhor-banner.svg
+      image: /img/regmel/banner-digital-reformas.png
+      image_mobile: /img/regmel/banner-mobile.png # <-- AQUI ESTÁ A IMAGEM PARA MOBILE
     register:
       enabled: true
       color: "#1c8230"
